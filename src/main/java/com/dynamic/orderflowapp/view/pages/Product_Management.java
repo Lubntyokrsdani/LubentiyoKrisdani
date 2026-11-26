@@ -8,7 +8,15 @@ import com.dynamic.orderflowapp.dao.ProductDAO;
 import com.dynamic.orderflowapp.entity.Product;
 import com.dynamic.orderflowapp.view.dialog.AddProductDialog;
 import com.dynamic.orderflowapp.view.dialog.AddCategoryDialog;
-
+import java.io.InputStream;
+import java.sql.Connection;
+import javax.swing.JOptionPane;
+import javax.sql.DataSource;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperExportManager;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
@@ -43,6 +51,58 @@ public Product_Management() {
 
     TxtSearching.addActionListener(e -> searchProducts());
 }
+
+private void cetakLaporanProduk() {
+    try {
+        InputStream file = getClass().getResourceAsStream(
+            "/report/ProductReport.jrxml"
+        );
+
+        if (file == null) {
+            throw new Exception("File ProductReport.jrxml tidak ditemukan!");
+        }
+
+        DataSource dataSource = SpringContext.getBean(DataSource.class);
+
+        try (Connection conn = dataSource.getConnection()) {
+
+            JasperReport report = JasperCompileManager.compileReport(file);
+
+            JasperPrint print = JasperFillManager.fillReport(
+                report,
+                null,
+                conn
+            );
+
+            String output = "ProductReport.pdf";
+
+            JasperExportManager.exportReportToPdfFile(
+                print,
+                output
+            );
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Laporan produk berhasil diekspor!"
+            );
+
+            Desktop.getDesktop().open(new java.io.File(output));
+        }
+
+        file.close();
+
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(
+            this,
+            "Gagal mencetak laporan: " + e.getMessage(),
+            "Error",
+            JOptionPane.ERROR_MESSAGE
+        );
+
+        e.printStackTrace();
+    }
+}
+
 private void setupTable() {
 
     DefaultTableModel model = new DefaultTableModel(
@@ -158,6 +218,7 @@ private void searchProducts() {
         ScrollPanel = new javax.swing.JScrollPane();
         TabelData = new javax.swing.JTable();
         btnTambahCategory = new javax.swing.JButton();
+        btnCetak = new javax.swing.JButton();
 
         lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblTitle.setText("Product Management");
@@ -221,6 +282,15 @@ private void searchProducts() {
             }
         });
 
+        btnCetak.setBackground(new java.awt.Color(0, 102, 0));
+        btnCetak.setForeground(new java.awt.Color(255, 255, 255));
+        btnCetak.setText("Cetak Laporan");
+        btnCetak.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCetakActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
@@ -232,7 +302,7 @@ private void searchProducts() {
                         .addComponent(PanelSearching, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(btnTambahProduct1)
-                        .addGap(28, 64, Short.MAX_VALUE))
+                        .addGap(28, 60, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(ScrollPanel)
@@ -245,6 +315,8 @@ private void searchProducts() {
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(lblSubTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnCetak)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnTambahProduct)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnTambahCategory)
@@ -261,14 +333,15 @@ private void searchProducts() {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblSubTitle)
                     .addComponent(btnTambahProduct)
-                    .addComponent(btnTambahCategory))
+                    .addComponent(btnTambahCategory)
+                    .addComponent(btnCetak))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
                     .addComponent(btnTambahProduct1)
                     .addComponent(PanelSearching, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(ScrollPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 241, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(14, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -284,6 +357,10 @@ private void searchProducts() {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnTambahProductActionPerformed
 
+    private void btnCetakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCetakActionPerformed
+       cetakLaporanProduk();
+    }//GEN-LAST:event_btnCetakActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel PanelSearching;
@@ -291,6 +368,7 @@ private void searchProducts() {
     private javax.swing.JLabel SubTitle;
     private javax.swing.JTable TabelData;
     private javax.swing.JTextField TxtSearching;
+    private javax.swing.JButton btnCetak;
     private javax.swing.JButton btnTambahCategory;
     private javax.swing.JButton btnTambahProduct;
     private javax.swing.JButton btnTambahProduct1;
