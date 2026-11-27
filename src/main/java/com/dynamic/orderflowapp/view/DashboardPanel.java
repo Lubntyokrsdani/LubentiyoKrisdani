@@ -58,7 +58,6 @@ private void showPage(String page) {
         btnDashboard = new javax.swing.JButton();
         btnProductManagement = new javax.swing.JButton();
         btnOrderManagement = new javax.swing.JButton();
-        btnOrderTracking = new javax.swing.JButton();
         btnReportAnalytics = new javax.swing.JButton();
         jSeparator1 = new javax.swing.JSeparator();
         btnLogOut = new javax.swing.JButton();
@@ -103,16 +102,6 @@ private void showPage(String page) {
             }
         });
 
-        btnOrderTracking.setBackground(new java.awt.Color(204, 204, 204));
-        btnOrderTracking.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        btnOrderTracking.setText("Order Tracking");
-        btnOrderTracking.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        btnOrderTracking.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnOrderTrackingActionPerformed(evt);
-            }
-        });
-
         btnReportAnalytics.setBackground(new java.awt.Color(204, 204, 204));
         btnReportAnalytics.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnReportAnalytics.setText("Report & Analytics");
@@ -151,7 +140,6 @@ private void showPage(String page) {
                             .addComponent(btnProductManagement, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(btnDashboard, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(btnOrderManagement, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(btnOrderTracking, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addGroup(SidebarPanelLayout.createSequentialGroup()
                                 .addGap(24, 24, 24)
                                 .addComponent(btnLogOut, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -173,10 +161,8 @@ private void showPage(String page) {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnOrderManagement)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnOrderTracking)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnReportAnalytics)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 232, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 261, Short.MAX_VALUE)
                 .addComponent(btnLogOut)
                 .addGap(23, 23, 23))
         );
@@ -213,10 +199,6 @@ showPage("product_management");
     private void btnOrderManagementActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnOrderManagementActionPerformed
 showPage("order_management");
     }//GEN-LAST:event_btnOrderManagementActionPerformed
-
-    private void btnOrderTrackingActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnOrderTrackingActionPerformed
-showPage("order_tracking");
-    }//GEN-LAST:event_btnOrderTrackingActionPerformed
 
     private void btnReportAnalyticsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReportAnalyticsActionPerformed
 showPage("report_analytics");
@@ -271,7 +253,6 @@ showPage("report_analytics");
     private javax.swing.JButton btnDashboard;
     private javax.swing.JButton btnLogOut;
     private javax.swing.JButton btnOrderManagement;
-    private javax.swing.JButton btnOrderTracking;
     private javax.swing.JButton btnProductManagement;
     private javax.swing.JButton btnReportAnalytics;
     private javax.swing.JLabel jLabel1;

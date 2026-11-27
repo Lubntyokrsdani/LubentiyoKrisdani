@@ -1,3 +1,4 @@
+
 package com.dynamic.orderflowapp.dao.impl;
 
 import com.dynamic.orderflowapp.dao.ProductDAO;
@@ -24,19 +25,24 @@ public class ProductDAOImpl implements ProductDAO {
         sessionFactory.getCurrentSession().persist(product);
     }
 
+    // Menampilkan seluruh produk
     @Override
     @Transactional(readOnly = true)
     public List<Product> findAll() {
+
         return sessionFactory.getCurrentSession()
                 .createQuery(
                     "FROM Product p JOIN FETCH p.category ORDER BY p.id DESC",
                     Product.class
-                ).getResultList();
+                )
+                .getResultList();
     }
 
+    // Mencari produk berdasarkan nama atau kode
     @Override
     @Transactional(readOnly = true)
     public List<Product> search(String keyword) {
+
         return sessionFactory.getCurrentSession()
                 .createQuery(
                     "FROM Product p JOIN FETCH p.category " +
@@ -45,7 +51,28 @@ public class ProductDAOImpl implements ProductDAO {
                     "ORDER BY p.id DESC",
                     Product.class
                 )
-                .setParameter("keyword", "%" + keyword.toLowerCase() + "%")
+                .setParameter(
+                    "keyword",
+                    "%" + keyword.toLowerCase() + "%"
+                )
+                .getResultList();
+    }
+
+    // Mengambil produk aktif dengan stok tersedia
+    @Override
+    @Transactional(readOnly = true)
+    public List<Product> findAvailableProducts() {
+
+        return sessionFactory.getCurrentSession()
+                .createQuery(
+                    "FROM Product p " +
+                    "JOIN FETCH p.category " +
+                    "WHERE p.stock > 0 " +
+                    "AND p.status = :status " +
+                    "ORDER BY p.productName ASC",
+                    Product.class
+                )
+                .setParameter("status", "ACTIVE")
                 .getResultList();
     }
 }

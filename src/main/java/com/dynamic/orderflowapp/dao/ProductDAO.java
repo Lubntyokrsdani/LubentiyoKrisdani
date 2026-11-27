@@ -1,3 +1,4 @@
+
 package com.dynamic.orderflowapp.dao;
 
 import com.dynamic.orderflowapp.entity.Product;
@@ -10,4 +11,6 @@ public interface ProductDAO {
     List<Product> findAll();
 
     List<Product> search(String keyword);
+
+    List<Product> findAvailableProducts();
 }
